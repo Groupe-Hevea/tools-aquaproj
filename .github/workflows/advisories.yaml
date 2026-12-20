@@ -1,0 +1,35 @@
+---
+name: advisories
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  advisories:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Outils distribués avec une faille connue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_advisories.py > "$RUNNER_TEMP/report.md"
+      - name: Open, update or close the issue
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          issue=$(gh issue list --app github-actions --state open --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ ! -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "Plus aucune faille connue."
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$report"
+          else
+            gh issue create --title "$TITLE" --body-file "$report"
+          fi
