@@ -80,6 +80,9 @@ def findings():
         for name, tag in re.findall(r"- name: (\S+)@(\S+)", path.read_text()):
             version = tag.lstrip("v")
             repo = "/".join(name.split("/")[:2])
+            if not re.fullmatch(r"\d+(\.\d+)*", version):
+                print(f"{name}@{tag}: version not compared, check it by hand", file=sys.stderr)
+                continue
             for advisory in gh_api(f"repos/{repo}/security-advisories?per_page=100"):
                 affected = [
                     v
