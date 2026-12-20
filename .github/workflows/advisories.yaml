@@ -1,0 +1,84 @@
+---
+name: advisories
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Outils distribués avec une faille connue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_advisories.py > "$RUNNER_TEMP/report.md"
+      - name: Open, update or close the issue
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          issue=$(gh issue list --app github-actions --state open --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ ! -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "Plus aucune faille connue."
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$report"
+          else
+            gh issue create --title "$TITLE" --body-file "$report"
+          fi
+
+  # Opens a pull request per vulnerable tool whose fix is released, skipping the Renovate quarantine.
+  # It needs a human approval: the review bypass only covers Renovate.
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the fix branch
+      pull-requests: write # open the pull request
+      actions: write # dispatch test.yaml, as a pull request opened with GITHUB_TOKEN triggers no workflow
+    env:
+      AQUA_CONFIG: aqua-config/all.yaml
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
+        with:
+          aqua_version: v2.66.1
+      - run: python3 scripts/check_advisories.py --fixes > "$RUNNER_TEMP/fixes.jsonl"
+      - name: Open a pull request per fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read -r fix; do
+            name=$(jq -r .name <<< "$fix")
+            current=$(jq -r .current <<< "$fix")
+            target=$(jq -r .target <<< "$fix")
+            branch="security/$name-$target"
+            if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+              echo "$branch already exists"
+              continue
+            fi
+            git switch --quiet --create "$branch" "origin/$GITHUB_REF_NAME"
+            sed -i "s|$name@$current\$|$name@$target|" "$(jq -r .file <<< "$fix")"
+            aqua update-checksum -prune
+            title="fix(security): update $name to $target"
+            git commit --quiet --all --message "$title"
+            git push --quiet origin "$branch"
+            {
+              echo "Version corrigée de \`$name\` ($current → $target), proposée sans attendre la quarantaine Renovate pour :"
+              echo
+              jq -r '.advisories[]' <<< "$fix"
+              echo
+              echo "À approuver une fois les tests verts."
+            } > "$RUNNER_TEMP/body.md"
+            gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            gh workflow run test.yaml --ref "$branch"
+          done < "$RUNNER_TEMP/fixes.jsonl"

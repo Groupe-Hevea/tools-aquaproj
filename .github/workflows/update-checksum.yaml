@@ -1,0 +1,38 @@
+---
+name: update-checksum
+on:
+  push:
+    branches:
+      - renovate/**
+    paths:
+      - aqua-config/**
+concurrency:
+  group: update-checksum-${{ github.ref }}
+  cancel-in-progress: true
+permissions: {}
+jobs:
+  update-checksum:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the updated checksums to the Renovate branch
+      actions: write # dispatch test.yaml
+    env:
+      AQUA_CONFIG: aqua-config/all.yaml
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
+        with:
+          aqua_version: v2.66.1
+      - run: aqua update-checksum -prune
+      - name: Commit the checksums and test the new commit
+        run: |
+          if git diff --quiet -- aqua-config/aqua-checksums.json; then
+            exit 0
+          fi
+          # Author listed in gitIgnoredAuthors (renovate.json), so that Renovate keeps managing the branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(deps): update aqua-checksums.json" -- aqua-config/aqua-checksums.json
+          git push origin "HEAD:$GITHUB_REF"
+          gh workflow run test.yaml --ref "$GITHUB_REF_NAME"

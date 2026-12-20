@@ -3,6 +3,10 @@ name: prettier
 on:
   pull_request:
     branches: [master]
+permissions:
+  contents: read
+  pull-requests: read
+  checks: write # reviewdog reports through a check
 jobs:
   prettier:
     runs-on: ubuntu-latest

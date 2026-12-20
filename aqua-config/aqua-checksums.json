@@ -1,0 +1,224 @@
+{
+  "checksums": [
+    {
+      "id": "github_release/github.com/BurntSushi/ripgrep/15.2.0/ripgrep-15.2.0-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "A740B91C82EAF9914CFEDD353572F2791CBE0162C84101EE0951058F4DCBC90D",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/BurntSushi/ripgrep/15.2.0/ripgrep-15.2.0-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "33E15BCF1624B25CDD2A55813A47A2F95DBE126268203E76AA6A585D1E7B149C",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/DataDog/pup/v2.6.1/pup_2.6.1_Linux_arm64.tar.gz",
+      "checksum": "12F929447EA809925A5B7C9E82B645C203A99A0E06B328B44AA463E4242EF629",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/DataDog/pup/v2.6.1/pup_2.6.1_Linux_x86_64.tar.gz",
+      "checksum": "784A862178CBB60EA1522ACF5E459DB199E7DA763C46915641E0A5488CDB6F9C",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/NikitaCOEUR/dirvana/v0.11.0/dirvana_0.11.0_Linux_arm64.tar.gz",
+      "checksum": "70C4235E9205B62A090890685480D9AC28D75BAC92A86DF744C10F59D41C0EC6",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/NikitaCOEUR/dirvana/v0.11.0/dirvana_0.11.0_Linux_x86_64.tar.gz",
+      "checksum": "881828EA4AA5EA79A4D06794CC75B93A125F5E5EF312636DD6B7E27903CCA2EE",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/anordal/shellharden/v4.3.2/shellharden-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "299A1922AB716E23F960024ACA1CDACAF485D3D932B6D65033DEB6EA3606FE26",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/anordal/shellharden/v4.3.2/shellharden-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "270527E7CB76F39D980914D93B235FF056BFDA22BB85DE53469C7F2D42BF3751",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/astral-sh/uv/0.13.9/uv-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "37FBB7C5BC66CF99C12AA881949D216181E201DEC449772C4329E56487D61179",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/astral-sh/uv/0.13.9/uv-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "58CCF5F1792B8A5A88D01BC910EA131A8B3DB4A319A17AD5FAD75E0845A3E271",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/atc0005/send2teams/v0.14.1/send2teams-linux-amd64.xz",
+      "checksum": "9D4578AD89DAEF391AB1CAFA879E82C805AAEEF61A30CC5A826E1BDC5D101C03",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/charmbracelet/gum/v2.0.2/gum_2.0.2_Linux_arm64.tar.gz",
+      "checksum": "8EBF8B54EC1E8C81F2BB58B59FF9B70998186A4D11375F0CF357B80E0CCFA1D5",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/charmbracelet/gum/v2.0.2/gum_2.0.2_Linux_x86_64.tar.gz",
+      "checksum": "D842E06D93DBED90AF48CB8DD10698DB6F22E331FC40346BB37BBC753109EDC2",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/cli/cli/v2.105.0/gh_2.105.0_linux_amd64.tar.gz",
+      "checksum": "79E7AB5DB738C48777B696E374F8B428F0647DEBFB424F44D2F426370407FE2F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/cli/cli/v2.105.0/gh_2.105.0_linux_arm64.tar.gz",
+      "checksum": "B1278C75107423D818F1937FD92CAFC9E5E9B606631568F68D7FB816F5885A02",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/go-task/task/v3.54.0/task_linux_amd64.tar.gz",
+      "checksum": "680859DBB4D881A9C72D4D9A8F510825450849AF8567DEACD7302C01124416FB",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/go-task/task/v3.54.0/task_linux_arm64.tar.gz",
+      "checksum": "D7189D439D4A6058E39E1B2ACD7C8B27ACD4856691B408F23B242E4294E1DF5B",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/imsnif/bandwhich/v0.23.1/bandwhich-v0.23.1-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "6BBF084E5280A1A10833B8F466728FF428A7D637282C0487D6FCDA0C4781357A",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/imsnif/bandwhich/v0.23.1/bandwhich-v0.23.1-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "FEC93E01C393CD3EF8AA168A675DFFB8FA4841D5FD93390B5D14F238AE29E59C",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/fnox/v1.50.0/fnox-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "6DD97B15CA535E52813AD01F4E6E14E0B630FCD18CFAF439A8B9DD76FFD74E85",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jdx/fnox/v1.50.0/fnox-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "3AD4C13244CD9FB6AE45931CC22F876A3EE8608A0FCC7E429C2F890FF6D7DA18",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_linux_arm64.tar.gz",
+      "checksum": "AC0B48237F3D0283813E7154EC063237E519532FEB0470C0881A1793EE78FD42",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz",
+      "checksum": "0A23F429A95F0D09DB298B3C291536D818DE066AA5A85C255806F0490FF6656B",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jj-vcs/jj/v0.47.1/jj-v0.47.1-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "0F300E1576DE8DABE0A9DEDF0B87AE44F8ACCEA5CF54D9A342A51061C1FB1BCD",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/jj-vcs/jj/v0.47.1/jj-v0.47.1-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "D4B657F622EE50929C8916466DFA3D6A6C17A0A32B50E7B2C793707EC9EBCAD7",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/junegunn/fzf/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz",
+      "checksum": "0D6640F83582D991CF429754BAAD64B07E3A4E439A6019670F4B91DA1314141C",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/junegunn/fzf/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz",
+      "checksum": "BD0717BADB6A5620387E014BB94209AAC4D9EAB6AB77B5348EABB0833AEB4D59",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz",
+      "checksum": "12B331C1D2DB6B9EB13CFCA64306B1B157A86EB69DB83023E261EAA7E7C14588",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz",
+      "checksum": "8C3BE12B05D5C177A04C29E3C78CE89AC86F1595681CAB149B65B97C4E227198",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/noahgorstein/jqp/v0.8.0/jqp_Linux_arm64.tar.gz",
+      "checksum": "178A3D5AD64AEFCABB0CF69435B70B23B13618EA71B829148223179B80AC101B",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/noahgorstein/jqp/v0.8.0/jqp_Linux_x86_64.tar.gz",
+      "checksum": "66B2A100FF114A8BBE45A8E6052269FB2F4C61DE4EDD5EA57B763BF2EC7C6593",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/orhun/git-cliff/v2.14.2/git-cliff-2.14.2-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "4BE21B21EC9699AF4D330B224AEBA8A41D41D8F5B351CA2DA8A9EA2BDC36380F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/orhun/git-cliff/v2.14.2/git-cliff-2.14.2-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "FA21E2FC70046FCFD0E43E5E4613873AB799AFF3D9DC8559C00D31B270E417D0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/quantumsheep/sshs/4.8.0/sshs-linux-amd64",
+      "checksum": "74AFB1F7BBAF907C99C3BF0262E6C98A1084E8E1F939202917C5F35486AFEAB8",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/quantumsheep/sshs/4.8.0/sshs-linux-arm64",
+      "checksum": "5A9F1B2E832406F26966DC6C62A6367D509978D76A568BE5A40D643C9340F1F8",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/rtk-ai/rtk/v1.2.1/rtk-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "5FD75151FEEAE2B81B1844FCA9889610CC77408361653EF3F95D4B9D3E278F4F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/rtk-ai/rtk/v1.2.1/rtk-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "75F64525711BE935657A6B228D929C24BD9D1AB7D640EA374A8B913E5B5BAC05",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/starship/starship/v1.28.1/starship-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "D75976C3C9DC52DA148657E7615AC04F7AA93AE0C87E5C67CD938E252812BDB4",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/starship/starship/v1.28.1/starship-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "E37C84A07C3ED34DA273934C2474380DDAC1F1C67A6593051E8A938B04E3E168",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/suzuki-shunsuke/cmdx/v2.0.3/cmdx_linux_amd64.tar.gz",
+      "checksum": "46CC5A6BDCE4F29A67DDD2E6E3D86FEB48C04B8AE7203000ADDAB23A00B33791",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/suzuki-shunsuke/cmdx/v2.0.3/cmdx_linux_arm64.tar.gz",
+      "checksum": "0D493091427FE0F31E597715DB3CE85FACE12DA773F2367983A48A4A35D7023F",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/zellij-org/zellij/v0.46.1/zellij-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "5371AF1EAE34A22DA0FDC0A2D4C4BFF648E3E75345ADB341F14D93D678487C5C",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/zellij-org/zellij/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "1633211357C236053B51D1AE6415C23F7FF71AAAE8E087315E499CECA1B17FA4",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.595.0/registry.yaml",
+      "checksum": "CEC75F043B63A78BF8DDCE54AFC48E98892DD439F15EA14D58341287B7495D1A",
+      "algorithm": "sha256"
+    }
+  ]
+}
