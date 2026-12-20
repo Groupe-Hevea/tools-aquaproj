@@ -36,6 +36,19 @@ packages:
   - name: jdx/fnox@v1.42.1
 ```
 
+Puis générer ses empreintes et les commiter avec le paquet :
+
+```console
+$ AQUA_CONFIG=aqua-config/all.yaml aqua update-checksum -prune
+```
+
+## Sécurité
+
+- **Empreintes** : aqua refuse tout binaire absent de `aqua-config/aqua-checksums.json` ou dont l'empreinte diffère.
+- **Quarantaine** : Renovate attend 7 jours après la publication d'une version avant de la proposer.
+- **Tests** : chaque pull request télécharge et vérifie réellement tous les outils sur Linux, macOS et Windows.
+- **Failles connues** : le workflow `advisories` ouvre une issue quand une version distribuée est touchée. Pour un correctif urgent, ne pas attendre Renovate : changer la version à la main et régénérer les empreintes.
+
 ## LICENSE
 
 [MIT](LICENSE)
