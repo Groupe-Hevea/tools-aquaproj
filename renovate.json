@@ -10,19 +10,29 @@
     "github>suzuki-shunsuke/renovate-config#4.0.0"
   ],
   "automerge": true,
-  "automergeType": "branch",
-  "dependencyDashboard": true,
+  "automergeType": "pr",
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "platformAutomerge": true,
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "timezone": "Europe/Paris",
   "branchConcurrentLimit": 0,
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
+  "packageRules": [
+    {
+      "description": "Quarantine every release, including the publishers exempted by the suzuki-shunsuke preset",
+      "matchPackageNames": ["*"],
+      "minimumReleaseAge": "7 days"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/README.md/"
-      ],
+      "managerFilePatterns": ["/README.md/"],
       "matchStrings": [
         "ref: (?<currentValue>.*?) # renovate: depName=(?<depName>.*)"
       ],
