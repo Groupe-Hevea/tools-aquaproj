@@ -4,8 +4,9 @@
 checksum:
   enabled: true
   require_checksum: true
+  # Users only run Linux (WSL and dev VMs)
   supported_envs:
-    - all
+    - linux
 registries:
   - type: standard
     ref: v4.595.0 # renovate: depName=aquaproj/aqua-registry

@@ -46,7 +46,7 @@ $ AQUA_CONFIG=aqua-config/all.yaml aqua update-checksum -prune
 
 - **Empreintes** : aqua refuse tout binaire absent de `aqua-config/aqua-checksums.json` ou dont l'empreinte diffère.
 - **Quarantaine** : Renovate attend 7 jours après la publication d'une version avant de la proposer.
-- **Tests** : chaque pull request télécharge et vérifie réellement tous les outils sur Linux, macOS et Windows.
+- **Tests** : chaque pull request télécharge et vérifie réellement tous les outils sur Linux x64 et ARM, seules plateformes des utilisateurs (WSL et VM de dev).
 - **Failles connues** : chaque jour, le workflow `advisories` tient à jour une issue listant les versions distribuées touchées. Quand la version corrigée est publiée, il ouvre une pull request qui la propose sans attendre la quarantaine : elle n'est fusionnée qu'après une approbation humaine et des tests verts.
 
 ## LICENSE
